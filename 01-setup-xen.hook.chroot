@@ -1,0 +1,7 @@
+#!/bin/sh
+set -e
+# Force Xen hypervisor default boot
+dpkg-divert --divert /etc/grub.d/08_linux_xen --rename /etc/grub.d/20_linux_xen
+# Lock dom0
+echo 'GRUB_CMDLINE_XEN_DEFAULT="dom0_mem=512M,max:512M dom0_max_vcpus=2"' >> /etc/default/grub
+update-grub

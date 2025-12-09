@@ -1,0 +1,13 @@
+libreoffice=1:7.4.7-1+deb12u4
+libreoffice-gnome libreoffice-pdfimport libreoffice-help-en-us
+pandoc=2.17.1.1-4+deb12u1
+texlive-base=2021.20220204-3
+texlive-latex-base texlive-fonts-recommended texlive-xetex
+ghostscript=9.56.1~dfsg-1+deb12u1
+poppler-utils=22.12.0-2+deb12u1
+pdftk-java=3.3.2-2
+calibre=6.13+repack-1
+scribus=1.5.8+dfsg-5
+gimp=2.10.34+dfsg-1+deb12u1
+inkscape=1.2.2-2+deb12u1
+dia=0.97.3-3

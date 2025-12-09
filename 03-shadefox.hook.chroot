@@ -1,0 +1,23 @@
+#!/bin/sh
+set -e
+apt-get install -y firefox-esr
+# hardened user.js
+mkdir -p /etc/firefox-esr/syspref
+cat > /etc/firefox-esr/syspref/shadefox.js <<EOF
+pref("privacy.resistFingerprinting", true);
+pref("privacy.resistFingerprinting.letterboxing", true);
+pref("webgl.disabled", true);
+pref("media.peerconnection.enabled", false);
+pref("network.proxy.socks", "127.0.0.1");
+pref("network.proxy.socks_port", 9050);
+pref("network.proxy.socks_remote_dns", true);
+pref("network.proxy.type", 1);
+EOF
+# Tor system config
+cat > /etc/tor/torrc <<EOF
+SocksPort 9050
+Log notice file /var/log/tor/notices.log
+RunAsDaemon 1
+DataDirectory /var/lib/tor
+SocksPort 9050 IsolateDestAddr IsolateDestPort
+EOF

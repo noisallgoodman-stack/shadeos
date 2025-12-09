@@ -1,0 +1,5 @@
+python3 python3-pip python3-pyttsx3 python3-requests
+python3-pyaudio portaudio19-dev libespeak1
+python3-llama-cpp  # llama-cpp-python debian package
+vosk               # vosk-api package (pulls small model, we overwrite later)
+wget unzip patch

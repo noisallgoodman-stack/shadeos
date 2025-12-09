@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+# clone specific commit for reproducibility
+git clone https://github.com/Aryan-0001/Jarvis-AI.git /tmp/jarvis
+cd /tmp/jarvis
+git checkout 5f3a2b1   # lock to known stable commit
+mkdir -p /usr/local/share/shade-assistant/
+cp -r Python-Jarvis/* /usr/local/share/shade-assistant/
+# offline patches
+sed -i "s|https://wttr.in/|file:///var/cache/shade/noaa.json|g" \
+  /usr/local/share/shade-assistant/features/weather.py
+sed -i "s|r.recognize_google(audio)|r.recognize_sphinx(audio)|g" \
+  /usr/local/share/shade-assistant/main.py
+# drop our new main.py (see FILE 14)
+cp /usr/src/shadeos/extra/main.py /usr/local/share/shade-assistant/main.py
+# desktop & autostart
+cp /usr/src/shadeos/extra/shade-assistant.desktop /usr/share/applications/
+mkdir -p /etc/skel/.config/autostart/
+ln -s /usr/share/applications/shade-assistant.desktop /etc/skel/.config/autostart/
+rm -rf /tmp/jarvis

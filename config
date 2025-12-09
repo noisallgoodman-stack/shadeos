@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+lb config noauto \
+  --distribution bookworm \
+  --architecture amd64 \
+  --archive-areas "main contrib non-free-firmware" \
+  --bootappend-live "boot=live components quiet splash security=apparmor apparmor=1 slab_nomerge slub_debug=FZP mce=0" \
+  --linux-packages "linux-image linux-headers" \
+  --bootloader syslinux \
+  --iso-volume "ShadeOS_1.1" \
+  --memtest none \
+  --uefi-secure-boot disable \
+  "${@}"

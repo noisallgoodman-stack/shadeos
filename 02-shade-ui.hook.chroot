@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+# macOS-like defaults
+cat > /usr/share/glib-2.0/schemas/99_shadeos_defaults.gschema.override <<EOF
+[org.gnome.desktop.interface]
+color-scheme='prefer-dark'
+gtk-theme='Adwaita-dark'
+icon-theme='Adwaita'
+font-name='Inter 10'
+[org.gnome.mutter]
+center-new-windows=true
+dynamic-workspaces=true
+[org.gnome.desktop.wm.preferences]
+button-layout='close,minimize,maximize:'
+EOF
+glib-compile-schemas /usr/share/glib-2.0/schemas/

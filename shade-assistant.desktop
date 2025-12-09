@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Shade Assistant
+Comment=Offline AI Assistant (Secure)
+Exec=firejail --profile=/etc/firejail/shade-assistant.profile python3 /usr/share/shade-assistant/main.py --mute
+Icon=utilities-terminal
+Terminal=false
+Categories=Utility;System;
+Keywords=AI;Assistant;Offline;
+X-GNOME-Autostart-enabled=true
