@@ -1,0 +1,36 @@
+# Build artifacts
+*.iso
+*.iso.sha256
+*.minisig
+build/
+binary/
+cache/
+chroot/
+chroot.files
+chroot.packages.install
+chroot.packages.live
+config/binary
+config/bootstrap
+config/chroot
+config/common
+config/source
+.build/
+.stage/
+
+# Live-build generated
+auto/build
+auto/clean
+binary.contents
+binary.packages
+chroot.packages.install
+chroot.packages.live
+
+# Temporary files
+*.log
+*.tmp
+*~
+.*.swp
+
+# System files
+.DS_Store
+Thumbs.db
